@@ -26,7 +26,7 @@
             <span data-i18n="welcomePrefix">Bienvenido a</span>
             <strong>Kuxtal Maya</strong>
           </div>
-          <img class="tree-mark" src="assets/kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
+          <img class="tree-mark" src="kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
         </div>
 
         <div class="login-card">
@@ -77,11 +77,11 @@
 
       </section>
 
-      <section class="dashboard-view" id="dashboardView" aria-live="polite">
-        <section class="dashboard-brand" aria-label="Bienvenido a Kuxtal Maya">
+      <section class="dashboard-view" id="dashboardView" aria-labelledby="portalTitle">
+        <aside class="portal-sidebar"><section class="dashboard-brand" aria-label="Bienvenido a Kuxtal Maya">
           <span data-i18n="welcomePrefix">Bienvenido a</span>
           <strong>Kuxtal Maya</strong>
-          <img src="assets/kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
+          <img src="kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
         </section>
         <header class="topbar">
           <div class="brand-mini">
@@ -105,8 +105,12 @@
             <button class="ghost-button" id="logoutButton" type="button" data-i18n="logout">Salir</button>
           </div>
         </header>
+          <nav class="portal-nav" id="portalNav" aria-label="Secciones del portal"></nav>
+        </aside>
 
-        <section class="portal-overview" aria-labelledby="portalTitle">
+        <div class="portal-content" id="portalContent">
+
+        <section class="portal-overview" id="portalOverview" aria-labelledby="portalTitle">
           <p class="overline" id="portalKicker">Acerca de este portal</p>
           <h2 id="portalTitle">Portal Agricultor</h2>
           <p id="portalDescription"></p>
@@ -128,7 +132,7 @@
           </div>
         </section>
 
-        <section class="quick-grid" aria-label="Resumen principal">
+        <section class="quick-grid" id="portalMetrics" aria-label="Indicadores del portal">
           <article class="summary-card important">
             <span id="metricAName">Salud del cultivo</span>
             <strong id="metricAValue">86%</strong>
@@ -156,7 +160,7 @@
           <div class="service-list" id="serviceList"></div>
         </section>
 
-        <section class="work-area">
+        <section class="work-area" id="portalWork">
           <article class="main-panel" id="workPanel">
             <div class="panel-title">
               <div>
@@ -168,21 +172,18 @@
             <div class="task-list" id="taskList"></div>
           </article>
 
-          <article class="side-panel">
+          <article class="side-panel parcel-panel">
             <div class="panel-title">
               <div>
-                <p class="overline" id="mapKicker">Mapa</p>
+                <p class="overline" id="mapKicker">Vista de referencia</p>
                 <h3 id="mapTitle">Parcelas</h3>
               </div>
             </div>
-            <div class="farm-map" aria-label="Mapa agrícola demostrativo">
-              <span class="zone zone-one"></span>
-              <span class="zone zone-two"></span>
-              <span class="zone zone-three"></span>
-              <span class="zone zone-four"></span>
-              <span class="map-pin pin-one"></span>
-              <span class="map-pin pin-two"></span>
-            </div>
+            <div class="materials-photo" aria-hidden="true"></div>
+            <figure class="parcel-view">
+              <img src="assets/parcel-view.webp" alt="Vista aérea ilustrativa de una parcela de maíz con su perímetro marcado" loading="lazy">
+              <figcaption>Vista aérea ilustrativa · Límite de parcela</figcaption>
+            </figure>
             <div class="map-legend">
               <span><b class="green"></b><span id="legendGood">Bueno</span></span>
               <span><b class="amber"></b><span id="legendWatch">Revisar</span></span>
@@ -206,7 +207,7 @@
               </select>
             </label>
             <label class="field"><span>Título principal</span><input id="adminHeroTitle" type="text"></label>
-            <label class="field"><span>Descripción</span><textarea id="adminHeroText" rows="3"></textarea></label>
+            <label class="field admin-description"><span>Descripción</span><textarea id="adminHeroText" rows="3"></textarea></label>
             <label class="field"><span>Indicador 1</span><input id="adminMetricA" type="text"></label>
             <label class="field"><span>Indicador 2</span><input id="adminMetricB" type="text"></label>
             <label class="field"><span>Indicador 3</span><input id="adminMetricC" type="text"></label>
@@ -215,7 +216,7 @@
           <p id="adminStatus" aria-live="polite">Los cambios se guardan localmente en este navegador.</p>
         </section>
 
-        <section class="bottom-area">
+        <section class="bottom-area" id="portalRecords">
           <article class="contact-panel">
             <p class="overline" id="marketKicker">Conexión directa</p>
             <div id="marketList"></div>
@@ -232,6 +233,7 @@
           </article>
         </section>
 
+        </div>
       </section>
     </section>
   </main>

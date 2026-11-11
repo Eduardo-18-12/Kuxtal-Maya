@@ -492,7 +492,33 @@ function renderRole(role) {
   elements.roleSelect.value = role;
   elements.screenTitle.textContent = data.screenTitle;
   elements.roleName.textContent = data.roleName;
-  elements.dashboard.dataset.role = role;
+  if (elements.dashboard.dataset.role !== role) {
+    const metrics = document.querySelector("#portalMetrics");
+    const work = document.querySelector("#portalWork");
+    const records = document.querySelector("#portalRecords");
+    const services = document.querySelector("#communityRow");
+    const overview = document.querySelector(".portal-overview");
+    const status = document.querySelector(".status-band");
+    const order = {
+      beneficiary: [overview, status, metrics, work, records, services],
+      government: [overview, metrics, work, records, status, services],
+      technician: [overview, elements.adminEditor, metrics, records, status, services]
+    };
+    document.querySelector("#portalContent").append(...order[role]);
+    const navigation = {
+      beneficiary: [["portalOverview", "Inicio"], ["portalMetrics", "Indicadores"], ["portalWork", "Tareas y parcelas"], ["portalRecords", "Historial de apoyos"]],
+      government: [["portalOverview", "Inicio"], ["portalMetrics", "Indicadores"], ["portalWork", "Pedidos y producción"], ["portalRecords", "Registros del taller"]],
+      technician: [["portalOverview", "Inicio"], ["adminEditor", "Editar portales"], ["portalMetrics", "Indicadores"], ["portalRecords", "Registros"]]
+    };
+    const links = navigation[role].map(([id, label]) => {
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = label;
+      return link;
+    });
+    document.querySelector("#portalNav").replaceChildren(...links);
+    elements.dashboard.dataset.role = role;
+  }
   const portal = portalContent[role];
   elements.portalTitle.textContent = portal.title;
   elements.portalDescription.textContent = portal.description;
@@ -533,9 +559,8 @@ function renderRole(role) {
     </article>
   `).join("");
 
-  elements.serviceList.innerHTML = data.services.map(([title, detail], index) => `
+  elements.serviceList.innerHTML = data.services.map(([title, detail]) => `
     <article class="service-card">
-      <span class="service-number">0${index + 1}</span>
       <div><strong>${title}</strong><p>${detail}</p></div>
     </article>
   `).join("");
@@ -548,8 +573,7 @@ function renderRole(role) {
     </article>
   `).join("");
 
-  elements.dashboard.classList.remove("swap");
-  window.requestAnimationFrame(() => elements.dashboard.classList.add("swap"));
+
 }
 
 fillLanguageSelect(elements.languageSelect);
