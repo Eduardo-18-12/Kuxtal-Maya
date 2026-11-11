@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuxtal Maya | Prototipo agrícola</title>
+  <script>
+    const profileNames = {
+      beneficiary: "Agricultor",
+      government: "Artesanos",
+      technician: "Panel administrativo"
+    };
+    const requestedProfile = new URLSearchParams(window.location.search).get("perfil");
+    if (profileNames[requestedProfile]) {
+      document.title = `Kuxtal Maya | ${profileNames[requestedProfile]}`;
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="device" aria-label="Aplicación Kuxtal Maya en formato tablet">
+      <section class="login-view active" id="loginView">
+        <div class="login-brand">
+          <div class="login-brand-heading" aria-label="Bienvenido a Kuxtal Maya">
+            <span data-i18n="welcomePrefix">Bienvenido a</span>
+            <strong>Kuxtal Maya</strong>
+          </div>
+          <img class="tree-mark" src="assets/kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
+        </div>
+
+        <div class="login-card">
+          <div class="form-head">
+            <p class="overline" data-i18n="safeAccess">Acceso seguro</p>
+            <h2 data-i18n="loginTitle">Entrar a mi cuenta</h2>
+            <p data-i18n="loginHelp">Diseñado con botones grandes, textos claros y pasos sencillos.</p>
+          </div>
+
+          <p class="login-role" id="loginRoleLabel" aria-live="polite"></p>
+          <p class="portal-login-summary" id="portalLoginSummary"></p>
+          <label class="field login-role-picker" id="loginRolePickerField" hidden>
+            <span>Elige el portal</span>
+            <select id="loginRolePicker">
+              <option value="beneficiary">Agricultor</option>
+              <option value="government">Artesanos</option>
+              <option value="technician">Panel administrativo</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="phoneLabel">Teléfono o folio</span>
+            <input id="loginPhone" type="text" autocomplete="username" placeholder="Escribe tu teléfono o folio" aria-label="Teléfono o folio" required>
+          </label>
+
+          <label class="field">
+            <span data-i18n="passwordLabel">Contraseña</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" aria-label="Contraseña" required>
+          </label>
+
+          <label class="field" id="confirmPasswordField" hidden>
+            <span>Confirma tu contraseña</span>
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" aria-label="Confirma tu contraseña">
+          </label>
+
+          <button class="primary-button" id="loginButton" type="button" data-i18n="loginButton">Iniciar sesión</button>
+          <button class="secondary-button" id="registerButton" type="button">Crear cuenta para este portal</button>
+          <button class="secondary-button" id="helpButton" type="button" data-i18n="helpButton">Necesito ayuda para entrar</button>
+          <p class="login-message" id="loginMessage" role="status" aria-live="polite"></p>
+          <div class="login-translator">
+            <label class="field compact">
+              <span data-i18n="languageLabel">Idioma de la aplicación</span>
+              <select id="languageSelect" aria-label="Idioma de la aplicación"></select>
+            </label>
+            <p id="languageNote">El selector permite elegir el idioma de la interfaz.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="dashboard-view" id="dashboardView" aria-live="polite">
+        <section class="dashboard-brand" aria-label="Bienvenido a Kuxtal Maya">
+          <span data-i18n="welcomePrefix">Bienvenido a</span>
+          <strong>Kuxtal Maya</strong>
+          <img src="assets/kuxtal-tree.png" alt="Árbol del logotipo Kuxtal Maya">
+        </section>
+        <header class="topbar">
+          <div class="brand-mini">
+            <div>
+              <span class="screen-context" id="screenTitle">Inicio</span>
+            </div>
+          </div>
+          <div class="top-actions">
+            <label class="language-mini">
+              <span data-i18n="profileShort">Perfil</span>
+              <select id="roleSelect" aria-label="Perfil">
+                <option value="beneficiary" data-i18n="beneficiary">Agricultor</option>
+                <option value="government" data-i18n="government">Artesanos</option>
+                <option value="technician" data-i18n="technician">Panel administrativo</option>
+              </select>
+            </label>
+            <label class="language-mini">
+              <span data-i18n="languageShort">Idioma</span>
+              <select id="dashboardLanguage" aria-label="Idioma"></select>
+            </label>
+            <button class="ghost-button" id="logoutButton" type="button" data-i18n="logout">Salir</button>
+          </div>
+        </header>
+
+        <section class="portal-overview" aria-labelledby="portalTitle">
+          <p class="overline" id="portalKicker">Acerca de este portal</p>
+          <h2 id="portalTitle">Portal Agricultor</h2>
+          <p id="portalDescription"></p>
+          <div class="portal-topics" id="portalTopics"></div>
+        </section>
+
+        <section class="status-band">
+          <div>
+            <p class="overline" id="roleName">Beneficiado</p>
+            <h2 id="heroTitle">Tu milpa necesita riego hoy</h2>
+            <p id="heroText">La parcela norte tiene baja humedad. Recomendamos regar antes de las 6 de la tarde.</p>
+          </div>
+          <div class="weather-card">
+            <span class="weather-icon" id="weatherIcon">☀</span>
+            <div>
+              <strong id="weatherHeading">Hoy en tu parcela</strong>
+              <p id="weatherText">Calor alto · lluvia baja</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-grid" aria-label="Resumen principal">
+          <article class="summary-card important">
+            <span id="metricAName">Salud del cultivo</span>
+            <strong id="metricAValue">86%</strong>
+            <p id="metricADetail">Estado bueno</p>
+          </article>
+          <article class="summary-card">
+            <span id="metricBName">Precio estimado</span>
+            <strong id="metricBValue">$7.40</strong>
+            <p id="metricBDetail">por kilo de maíz</p>
+          </article>
+          <article class="summary-card alert">
+            <span id="metricCName">Avisos</span>
+            <strong id="metricCValue">3</strong>
+            <p id="metricCDetail">1 urgente</p>
+          </article>
+        </section>
+
+        <section class="community-row" id="communityRow" aria-label="Seguimiento de apoyo social agrícola">
+          <div class="panel-title compact-title">
+            <div>
+              <p class="overline" id="servicesKicker">Apoyo social agrícola</p>
+              <h3 id="servicesTitle">Control claro para sembradores y gobierno</h3>
+            </div>
+          </div>
+          <div class="service-list" id="serviceList"></div>
+        </section>
+
+        <section class="work-area">
+          <article class="main-panel" id="workPanel">
+            <div class="panel-title">
+              <div>
+                <p class="overline" id="listKicker">Qué hacer ahora</p>
+                <h3 id="listTitle">Tareas recomendadas</h3>
+              </div>
+              <button class="square-button" id="refreshButton" type="button" aria-label="Actualizar">↻</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </article>
+
+          <article class="side-panel">
+            <div class="panel-title">
+              <div>
+                <p class="overline" id="mapKicker">Mapa</p>
+                <h3 id="mapTitle">Parcelas</h3>
+              </div>
+            </div>
+            <div class="farm-map" aria-label="Mapa agrícola demostrativo">
+              <span class="zone zone-one"></span>
+              <span class="zone zone-two"></span>
+              <span class="zone zone-three"></span>
+              <span class="zone zone-four"></span>
+              <span class="map-pin pin-one"></span>
+              <span class="map-pin pin-two"></span>
+            </div>
+            <div class="map-legend">
+              <span><b class="green"></b><span id="legendGood">Bueno</span></span>
+              <span><b class="amber"></b><span id="legendWatch">Revisar</span></span>
+              <span><b class="red"></b><span id="legendRisk">Riesgo</span></span>
+            </div>
+          </article>
+        </section>
+
+        <section class="admin-editor" id="adminEditor" hidden>
+          <div class="panel-title">
+            <div>
+              <p class="overline">Edición de contenido</p>
+              <h3>Administrar Agricultor y Artesanos</h3>
+            </div>
+          </div>
+          <div class="admin-editor-grid">
+            <label class="field"><span>Panel a editar</span>
+              <select id="adminTarget">
+                <option value="beneficiary">Agricultor</option>
+                <option value="government">Artesanos</option>
+              </select>
+            </label>
+            <label class="field"><span>Título principal</span><input id="adminHeroTitle" type="text"></label>
+            <label class="field"><span>Descripción</span><textarea id="adminHeroText" rows="3"></textarea></label>
+            <label class="field"><span>Indicador 1</span><input id="adminMetricA" type="text"></label>
+            <label class="field"><span>Indicador 2</span><input id="adminMetricB" type="text"></label>
+            <label class="field"><span>Indicador 3</span><input id="adminMetricC" type="text"></label>
+          </div>
+          <button class="primary-button" id="adminSave" type="button">Guardar cambios en este navegador</button>
+          <p id="adminStatus" aria-live="polite">Los cambios se guardan localmente en este navegador.</p>
+        </section>
+
+        <section class="bottom-area">
+          <article class="contact-panel">
+            <p class="overline" id="marketKicker">Conexión directa</p>
+            <div id="marketList"></div>
+          </article>
+          <article class="action-card">
+            <p class="overline" id="actionKicker">Acción rápida</p>
+            <h3 id="actionTitle">Registrar riego</h3>
+            <div class="large-control">
+              <span id="rangeLabel">Agua aplicada</span>
+              <input id="waterRange" type="range" min="10" max="90" value="42">
+              <strong id="waterValue">42%</strong>
+            </div>
+            <button class="primary-button" id="mainAction" type="button">Guardar</button>
+          </article>
+        </section>
+
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
